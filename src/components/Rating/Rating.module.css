@@ -1,0 +1,40 @@
+.rating-container {
+  position: absolute;
+  right: calc(var(--gutter) / 2);
+  bottom: calc(var(--gutter) / 2);
+  display: flex;
+  padding: 5px calc(var(--gutter) / 2) 6px;
+  color: var(--cadet);
+  background: var(--white);
+  border-radius: 14px;
+}
+
+.star {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: bottom;
+  fill: var(--grey);
+
+  path {
+    transform: translate3d(0, 0, 0);
+  }
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+.star-full {
+  composes: star;
+  fill: var(--orange);
+}
+
+.star-empty {
+  composes: star;
+}
+
+.full-half {
+  fill: var(--orange);
+}
