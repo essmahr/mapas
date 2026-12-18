@@ -1,0 +1,47 @@
+.header {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 14px var(--gutter);
+  color: #535a69; /* mix(white, grey-dark, 14%) */
+
+  @media screen and (min-width: 500px) {
+    padding-top: var(--gutter);
+    padding-bottom: var(--gutter);
+  }
+}
+
+.heading {
+  composes: smallcaps from '../../styles/text.module.css';
+
+  @media (max-width: 659px) {
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  @media (min-width: 660px) {
+    line-height: 24px; /* gutter + 2 × border width + 2 */
+
+    br {
+      display: none;
+    }
+  }
+}
+
+.icon {
+  position: relative;
+  top: -1px;
+  margin-right: 10px;
+  vertical-align: middle;
+  fill: currentColor;
+
+  @media (max-width: 659px) {
+    width: 22px;
+    height: 22px;
+  }
+
+  @media (min-width: 660px) {
+    width: 16px;
+    height: 16px;
+  }
+}

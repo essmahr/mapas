@@ -1,0 +1,67 @@
+.about {
+  position: absolute;
+  inset: calc(-1 * var(--border-width));
+  z-index: 3;
+  display: flex;
+  overflow: auto;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+  color: var(--white);
+  background: var(--cadet);
+
+  @media (min-width: 500px) {
+    align-items: center;
+  }
+
+  &:global(.about-enter) {
+    opacity: 0;
+  }
+
+  &:global(.about-enter-active) {
+    opacity: 1;
+    transition: all 0.2s ease-out;
+  }
+
+  &:global(.about-leave) {
+    opacity: 1;
+  }
+
+  &:global(.about-leave-active) {
+    opacity: 0;
+    transition: all 0.2s ease-in;
+  }
+}
+
+.close {
+  composes: resetButton from '../../styles/text.module.css';
+  position: absolute;
+  top: var(--gutter);
+  right: var(--gutter);
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+  line-height: 0;
+  color: var(--white);
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.about-inner {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.scroll-container {
+  padding: calc(var(--gutter) * 3) var(--gutter) var(--gutter);
+
+  @media (min-width: 500px) {
+    padding-top: var(--gutter);
+  }
+}
+
+.heading {
+  composes: heading1 from '../../styles/text.module.css';
+}
