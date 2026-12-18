@@ -3,6 +3,7 @@
   "private": true,
   "description": "A running total of all the tapas we consume while living in Spain",
   "type": "module",
+  "packageManager": "pnpm@11.25.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
