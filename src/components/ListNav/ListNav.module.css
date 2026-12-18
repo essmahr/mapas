@@ -1,0 +1,132 @@
+.nav {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+
+  @media (max-width: 499px) {
+    right: calc(var(--gutter) / 2 + var(--border-width));
+    bottom: calc(var(--gutter) / 2);
+    left: calc(var(--gutter) / 2 + var(--border-width));
+
+    &:global(.nav-enter) {
+      transform: translateY(calc(var(--gutter) * 2));
+    }
+
+    &:global(.nav-enter-active) {
+      transform: translateY(0);
+      transition: all 0.3s ease 0.5s;
+    }
+
+    &:global(.nav-leave) {
+      transform: translateY(0);
+    }
+
+    &:global(.nav-leave-active) {
+      transform: translateY(calc(var(--gutter) * 2));
+      transition: all 0.2s ease;
+    }
+  }
+
+  @media (min-width: 500px) {
+    top: var(--gutter);
+    right: var(--gutter);
+
+    &:global(.nav-enter) {
+      opacity: 0;
+      transform: translateX(50%);
+    }
+
+    &:global(.nav-enter-active) {
+      opacity: 1;
+      transform: translateX(0);
+      transition: all 0.3s ease-out 0.1s;
+    }
+
+    &:global(.nav-leave) {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    &:global(.nav-leave-active) {
+      opacity: 0;
+      transform: translateX(50%);
+      transition: all 0.3s ease-in;
+    }
+  }
+}
+
+.button {
+  composes: resetButton from '../../styles/text.module.css';
+  order: 2;
+  padding: 6px;
+  font-size: 18px;
+
+  svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: auto;
+  }
+
+  @media (max-width: 499px) {
+    position: relative;
+    flex: 1 0 auto;
+    height: calc(var(--gutter) * 1.5);
+    margin: 0 calc(-1 * var(--border-width));
+    background: var(--white);
+
+    polyline,
+    line {
+      stroke: var(--cadet);
+    }
+
+    &:hover {
+      background: var(--grey-light);
+    }
+  }
+
+  @media (min-width: 500px) {
+    flex: 0 0 auto;
+    height: 26px;
+    margin-left: calc(var(--gutter) / 2);
+    background: transparent;
+    border: var(--border-width) solid var(--grey-light);
+    border-radius: 2px;
+
+    svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    polyline,
+    line {
+      stroke: var(--grey);
+    }
+
+    &:hover {
+      background: var(--grey);
+      border-color: var(--grey);
+
+      polyline,
+      line {
+        stroke: var(--white);
+      }
+    }
+  }
+}
+
+.prev {
+  composes: button;
+}
+
+.next {
+  composes: button;
+}
+
+.close {
+  composes: button;
+
+  @media (max-width: 499px) {
+    order: 1;
+  }
+}
