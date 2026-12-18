@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { place } from '../../test/fixtures';
+import { lastMapProps } from '../../test/mapMock';
 import TapasMap from './TapasMap';
 
 vi.mock('react-map-gl/mapbox', () => import('../../test/mapMock'));
@@ -53,5 +54,38 @@ describe('TapasMap', () => {
     expect(screen.getByText(/Map unavailable/)).toBeInTheDocument();
 
     expect(onLoad).toHaveBeenCalled();
+  });
+
+  it('shows a message when Mapbox fails before the map loads', () => {
+    vi.stubEnv('VITE_MAPBOX_TOKEN', 'pk.rejected');
+
+    const { onLoad } = renderMap();
+
+    act(() => lastMapProps.onError?.({ error: new Error('Unauthorized'), target: { style: { _loaded: false } } }));
+
+    expect(screen.getByText(/Map unavailable/)).toBeInTheDocument();
+
+    expect(onLoad).toHaveBeenCalled();
+  });
+
+  it('ignores Mapbox errors after the map has loaded', () => {
+    vi.stubEnv('VITE_MAPBOX_TOKEN', 'pk.test');
+
+    renderMap();
+
+    act(() => lastMapProps.onLoad?.({ target: { getLayer: () => undefined, getStyle: () => ({ layers: [] }) } }));
+    act(() => lastMapProps.onError?.({ error: new Error('tile 404'), target: { style: { _loaded: true } } }));
+
+    expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
+  });
+
+  it('ignores tile errors once the style has loaded', () => {
+    vi.stubEnv('VITE_MAPBOX_TOKEN', 'pk.test');
+
+    renderMap();
+
+    act(() => lastMapProps.onError?.({ error: new Error('tile 404'), target: { style: { _loaded: true } } }));
+
+    expect(screen.queryByText(/Map unavailable/)).not.toBeInTheDocument();
   });
 });

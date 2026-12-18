@@ -1,6 +1,6 @@
 import 'mapbox-gl/dist/mapbox-gl.css';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Map, { type MapRef, Marker, NavigationControl } from 'react-map-gl/mapbox';
 
 import { mapboxToken } from '../../config';
@@ -28,14 +28,26 @@ function initialPadding() {
   return { top: y, bottom: y, left: x, right: x };
 }
 
+/**
+ * Whether Mapbox has parsed the style, so later errors are only missing tiles.
+ *
+ * `isStyleLoaded()` also waits for every source, so it reads the internal flag instead.
+ */
+function styleParsed(map: unknown) {
+  return (map as { style?: { _loaded?: boolean } }).style?._loaded === true;
+}
+
 export default function TapasMap({ places, activeIndex, zoomed, onSelect, onLoad }: Props) {
   const token = mapboxToken();
   const mapRef = useRef<MapRef>(null);
   const cameraRef = useRef<CameraState>({ activeIndex, zoomed });
+  const loadedRef = useRef(false);
+  const [failed, setFailed] = useState(false);
+  const unavailable = !token || failed;
 
   useEffect(() => {
-    if (!token) onLoad();
-  }, [token, onLoad]);
+    if (unavailable) onLoad();
+  }, [unavailable, onLoad]);
 
   useEffect(() => {
     const prev = cameraRef.current;
@@ -69,6 +81,14 @@ export default function TapasMap({ places, activeIndex, zoomed, onSelect, onLoad
     );
   }
 
+  if (failed) {
+    return (
+      <div className={styles.map}>
+        <div className={styles.error}>Map unavailable: Mapbox didn't load.</div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.map}>
       <div className={innerClass}>
@@ -79,8 +99,14 @@ export default function TapasMap({ places, activeIndex, zoomed, onSelect, onLoad
           keyboard={false}
           initialViewState={{ bounds: boundsFor(places, 'Granada'), fitBoundsOptions: { padding: initialPadding() } }}
           onLoad={(event) => {
+            loadedRef.current = true;
             restyle(event.target);
             onLoad();
+          }}
+          onError={(event) => {
+            if (loadedRef.current || styleParsed(event.target)) return;
+
+            setFailed(true);
           }}
         >
           <NavigationControl position="bottom-left" showCompass={false} />
