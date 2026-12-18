@@ -1,0 +1,39 @@
+/* Shared text and button styles, used through `composes`. Ported from the placeholders in resources.scss. */
+.resetButton {
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+.heading1 {
+  font-family: var(--heading-font);
+  font-size: 30px;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+
+  @media screen and (min-width: 500px) {
+    font-size: 36px;
+    font-weight: 600;
+  }
+}
+
+.heading2 {
+  font-family: var(--heading-font);
+  font-size: 22px;
+  -webkit-font-smoothing: antialiased;
+  font-weight: 600;
+}
+
+.smallcaps {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

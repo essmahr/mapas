@@ -11,6 +11,9 @@
     "import-draft": "node scripts/import-draft.ts"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.3.1",
+    "@fontsource/source-serif-pro": "^5.3.1",
+    "normalize.css": "^8.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

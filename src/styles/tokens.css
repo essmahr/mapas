@@ -1,0 +1,20 @@
+/* Ported from public/styles/resources.scss. Breakpoints stay literal in media queries: 500px, 660px, 1200px. */
+:root {
+  --body-font: "Roboto", sans-serif;
+  --heading-font: "Source Serif Pro", serif;
+
+  --white: #ffffff;
+  --cadet: #6195a0;
+  --black: #040403;
+  --orange: #e6af2e;
+  --orange-dark-5: #e0a51b;
+  --orange-dark-10: #c99418;
+  --grey-light: #f0f0ed;
+  --grey: #e4e4e1;
+  --grey-dark: #373f51;
+
+  --gutter: 18px;
+  --border-width: 2px;
+
+  --ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
