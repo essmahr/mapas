@@ -1,0 +1,28 @@
+.map {
+  position: relative;
+  flex: 1 1 auto;
+  background-color: var(--grey-light);
+}
+
+.inner {
+  position: absolute;
+  inset: calc(-1 * var(--border-width));
+}
+
+.inner-active {
+  composes: inner;
+  right: 0;
+
+  @media (max-width: 499px) {
+    left: 0;
+  }
+}
+
+.error {
+  composes: smallcaps from '../../styles/text.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--grey-dark);
+}

@@ -1,0 +1,53 @@
+.pin {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--orange);
+  border: 2px solid var(--orange-dark-5);
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  background-clip: content-box;
+  appearance: none;
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &::after {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    z-index: -1;
+    display: block;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+    background: rgb(4 4 3 / 0.1);
+    border-radius: 50%;
+    content: "";
+    transform: scale(0);
+    transition: all 0.2s var(--ease);
+  }
+
+  @media (min-width: 500px) {
+    width: 16px;
+    height: 16px;
+
+    &::after {
+      top: -18px;
+      left: -18px;
+    }
+  }
+}
+
+.active {
+  composes: pin;
+  z-index: 1;
+  border-color: var(--orange-dark-10);
+
+  &::after {
+    transform: scale(1);
+  }
+}

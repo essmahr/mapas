@@ -1,8 +1,18 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import App from './App';
+
+vi.mock('react-map-gl/mapbox', () => import('./test/mapMock'));
+
+beforeEach(() => {
+  vi.stubEnv('VITE_MAPBOX_TOKEN', 'pk.test');
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 it('renders the app heading', () => {
   render(<App />);
