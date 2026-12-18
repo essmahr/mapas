@@ -130,6 +130,22 @@ describe('navigation', () => {
     expect(placeHeading(fourth)).not.toBeInTheDocument();
   });
 
+  it('moves again once 400ms have passed since the last move, even while keys keep coming', async () => {
+    const user = userEvent.setup();
+    const third = places[2].title;
+
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: first }));
+    await user.keyboard('{ArrowRight}');
+    await pause(300);
+    await user.keyboard('{ArrowRight}');
+    await pause(150);
+    await user.keyboard('{ArrowRight}');
+
+    expect(placeHeading(third)).toBeInTheDocument();
+  });
+
   it('hides the nav while about is open', async () => {
     const user = userEvent.setup();
 

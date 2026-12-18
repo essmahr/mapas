@@ -10,16 +10,16 @@ const KEY_ACTIONS: Record<string, Action['type']> = {
   Escape: 'close',
 };
 
-const QUIET_MS = 400;
+const IGNORE_MS = 400;
 
 /**
  * Moves between places with the arrow keys and closes with Escape, while a place is open.
  *
- * Keys are debounced on the leading edge: a key acts only after 400 ms without any key,
- * so holding an arrow moves one place, like the 2016 site's just-debounce.
+ * A key acts, then keys are ignored for 400 ms, like the 2016 site's just-debounce(fn, 400, true).
+ * Holding an arrow moves one place about every 400 ms.
  */
 export function useKeyboardNav(dispatch: Dispatch<Action>, active: boolean) {
-  const lastKeyAt = useRef(-Infinity);
+  const lastMoveAt = useRef(-Infinity);
 
   useEffect(() => {
     if (!active) return;
@@ -30,11 +30,10 @@ export function useKeyboardNav(dispatch: Dispatch<Action>, active: boolean) {
       if (!type) return;
 
       const now = performance.now();
-      const quiet = now - lastKeyAt.current >= QUIET_MS;
-      lastKeyAt.current = now;
 
-      if (!quiet) return;
+      if (now - lastMoveAt.current < IGNORE_MS) return;
 
+      lastMoveAt.current = now;
       dispatch({ type } as Action);
     }
 
